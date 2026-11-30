@@ -13,7 +13,7 @@ use Lib\Services\Logger\LogFile;
  * @property CommandCall $input
  * @property bool        $isOpen  Is transaction open?
  */
-class TransactionLog implements ServiceInterface {
+class TransactionLogger implements ServiceInterface {
     const TRANSACTION_DELIMITER_CHAR = '*';
     const DATE_FORMAT = 'D M d H:i:s T';
     const LOG = LogFile::Command;
