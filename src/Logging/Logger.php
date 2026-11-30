@@ -1,6 +1,4 @@
-<?php
-namespace Pauldro\Minicli\v2\Logging;
-
+<?php namespace Pauldro\Minicli\v2\Logging;
 // Minicli
 use Minicli\App;
 use Minicli\ServiceInterface;
