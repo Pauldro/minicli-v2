@@ -5,8 +5,6 @@ use Minicli\ServiceInterface;
 // Pauldro Minicli
 use Pauldro\Minicli\v2\App\App;
 use Pauldro\Minicli\v2\Cmd\CommandCall;
-// Lib
-use Lib\Services\Logger\LogFile;
 
 /**
  * @property Logger      $log
@@ -40,7 +38,7 @@ class TransactionLogger implements ServiceInterface {
      */
     public function load(MinicliApp $app): void
     {
-        $this->log   = $app->log;
+        $this->log = $app->log;
 
         if ($this->log->getLastLogLine(static::LOG) != $this->transactionDelimiter()) {
             $this->log($this->transactionDelimiter(), false);
