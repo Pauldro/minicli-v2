@@ -1,5 +1,4 @@
-<?php
-namespace Pauldro\Minicli\v2\App;
+<?php namespace Pauldro\Minicli\v2\App;
 
 // Base PHP
 use Exception;
@@ -29,9 +28,9 @@ class App extends MinicliApp
 {
     private const DEFAULT_SIGNATURE = './minicli help';
 
-    /* =============================================================
-        Inits, Boots, Loads
-    ============================================================= */
+/* =============================================================
+    Inits, Boots, Loads
+============================================================= */
     #[\Override]
     protected function loadDefaultServices(): void
     {
@@ -112,9 +111,26 @@ class App extends MinicliApp
         }
     }
 
-    /* =============================================================
-        Setters
-    ============================================================= */
+    protected function loadConfig(array $config, string $signature): void
+    {
+        $config = array_merge([
+            'app_path' => $this->base_path.'/Command',
+            'theme' => '',
+            'debug' => true,
+        ], $config);
+
+        $this->addService('config', new Config(load_config($config, $this->config_path)));
+
+        $appSignature = self::DEFAULT_SIGNATURE === $signature && $this->config->app_name
+            ? $this->config->app_name
+            : $signature;
+
+        $this->setSignature($appSignature);
+    }
+
+/* =============================================================
+    Setters
+============================================================= */
     #[\Override]
     public function setTheme(string $theme): void
     {
@@ -128,9 +144,9 @@ class App extends MinicliApp
         $this->addService('cliprinter', $output);
     }
 
-    /* =============================================================
-           Execution
-       ============================================================= */
+/* =============================================================
+    Execution
+============================================================= */
     /**
      * @param array<int,string> $argv
      * @throws CommandNotFoundException|Throwable
